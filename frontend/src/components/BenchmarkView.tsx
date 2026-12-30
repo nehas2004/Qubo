@@ -47,7 +47,7 @@ export function BenchmarkView({
             type="button"
             onClick={onRunBenchmark}
             disabled={isBenchmarking || selectedSolvers.length === 0}
-            className="flex items-center gap-1.5 rounded-[4px] border border-[var(--accent-indigo)] bg-[var(--accent-indigo)] px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-[4px] border border-[var(--accent-indigo)] bg-[var(--accent-indigo)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-on-primary)] transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" strokeWidth={1.75} />
             {isBenchmarking

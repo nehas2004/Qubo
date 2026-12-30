@@ -78,7 +78,7 @@ export function InspectorView({ compiled, onCompile }: InspectorViewProps) {
         <button
           type="button"
           onClick={onCompile}
-          className="mt-3 rounded-[4px] border border-[var(--accent-indigo)] bg-[var(--accent-indigo)] px-3 py-1.5 text-xs font-medium text-white"
+          className="mt-3 rounded-[4px] border border-[var(--accent-indigo)] bg-[var(--accent-indigo)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-on-primary)]"
         >
           Compile Active Problem
         </button>
@@ -88,11 +88,11 @@ export function InspectorView({ compiled, onCompile }: InspectorViewProps) {
 
   const getCellColor = (val: number) => {
     if (Math.abs(val) < 1e-12) return 'var(--bg-canvas)';
-    const intensity = Math.min(1, Math.max(0.18, Math.abs(val) / maxAbsWeight));
+    const intensity = Math.min(1, Math.max(0.2, Math.abs(val) / maxAbsWeight));
     if (val > 0) {
-      return `rgba(124, 108, 255, ${intensity.toFixed(2)})`;
+      return `rgba(180, 255, 41, ${intensity.toFixed(2)})`;
     }
-    return `rgba(34, 211, 238, ${intensity.toFixed(2)})`;
+    return `rgba(212, 232, 158, ${intensity.toFixed(2)})`;
   };
 
   return (
@@ -118,7 +118,7 @@ export function InspectorView({ compiled, onCompile }: InspectorViewProps) {
                 QUBO Matrix &amp; Coupling Structure
               </h2>
               <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                Upper-triangular Q matrix. Positive terms in indigo, negative terms in cyan.
+                Upper-triangular Q matrix. Positive terms in neon lime, negative terms in soft pear.
               </p>
             </div>
 
@@ -197,11 +197,11 @@ export function InspectorView({ compiled, onCompile }: InspectorViewProps) {
                 )}
                 <div className="flex items-center gap-3 text-[11px] text-[var(--text-muted)]">
                   <span className="flex items-center gap-1">
-                    <span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#22D3EE]" />
+                    <span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#D4E89E]" />
                     Negative
                   </span>
                   <span className="flex items-center gap-1">
-                    <span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#7C6CFF]" />
+                    <span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#B4FF29]" />
                     Positive
                   </span>
                 </div>
@@ -228,7 +228,7 @@ export function InspectorView({ compiled, onCompile }: InspectorViewProps) {
                         className="flex cursor-crosshair items-center justify-center transition-opacity hover:outline hover:outline-1 hover:outline-[var(--text-primary)]"
                       >
                         {cellSize >= 26 && Math.abs(val) > 1e-12 && (
-                          <span className="font-mono-tabular text-[9px] font-medium text-white drop-shadow">
+                          <span className="font-mono-tabular text-[9px] font-semibold text-[#061417]">
                             {Math.round(val)}
                           </span>
                         )}
@@ -249,7 +249,7 @@ export function InspectorView({ compiled, onCompile }: InspectorViewProps) {
                 {graphData.edges.map((edge, idx) => {
                   const a = graphData.nodes[edge.from];
                   const b = graphData.nodes[edge.to];
-                  const strokeColor = edge.weight > 0 ? '#7C6CFF' : '#22D3EE';
+                  const strokeColor = edge.weight > 0 ? '#B4FF29' : '#D4E89E';
                   const opacity = Math.min(0.9, Math.max(0.2, Math.abs(edge.weight) / maxAbsWeight));
                   return (
                     <line
@@ -270,15 +270,15 @@ export function InspectorView({ compiled, onCompile }: InspectorViewProps) {
                       cx={node.x}
                       cy={node.y}
                       r={compiled.total_vars > 20 ? 9 : 13}
-                      fill={node.isSlack ? '#181D26' : '#12161C'}
-                      stroke={node.isSlack ? '#F59E0B' : '#7C6CFF'}
+                      fill={node.isSlack ? '#102930' : '#0A1D22'}
+                      stroke={node.isSlack ? '#F5B73B' : '#B4FF29'}
                       strokeWidth={1.5}
                     />
                     <text
                       x={node.x}
                       y={node.y + 3}
                       textAnchor="middle"
-                      fill="#E6EAF0"
+                      fill="#EDF5EB"
                       fontSize={compiled.total_vars > 20 ? 7 : 8.5}
                       fontFamily="JetBrains Mono, monospace"
                     >
@@ -290,7 +290,7 @@ export function InspectorView({ compiled, onCompile }: InspectorViewProps) {
               <div className="mt-2 flex items-center gap-4 text-[11px] text-[var(--text-muted)]">
                 <span>Nodes: {graphData.nodes.length}</span>
                 <span>Quadratic Couplings: {graphData.edges.length}</span>
-                <span>Indigo border: Original var | Amber border: Slack var</span>
+                <span>Neon lime border: Original var | Amber border: Slack var</span>
               </div>
             </div>
           )}
