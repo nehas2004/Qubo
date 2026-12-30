@@ -456,7 +456,9 @@ function findBestLocalSolution(parsed: ParsedMockProblem, compiled: CompileRespo
   } else {
     // Deterministic greedy coordinate search for larger problems
     for (let start = 0; start < 24; start++) {
-      const bits = Array.from({ length: n }, (_, i) => ((start * 7 + i * 3) % 2 === 0 ? 1 : 0));
+      const bits: number[] = Array.from({ length: n }, (_, i) =>
+        (start * 7 + i * 3) % 2 === 0 ? 1 : 0,
+      );
       let ev = evaluateAssignment(parsed, compiled, bits);
       for (let pass = 0; pass < 4; pass++) {
         for (let i = 0; i < n; i++) {
@@ -540,9 +542,10 @@ function buildMockSolve(req: SolveRequest): SolveResponse {
   const solved = findBestLocalSolution(parsed, compiled);
 
   const isAuto = req.solver === 'auto';
-  const chosenKey: ConcreteSolverId = isAuto
-    ? compiled.ml_recommendation?.predicted_solver ?? 'cpsat'
-    : req.solver;
+  const chosenKey: ConcreteSolverId =
+    req.solver === 'auto'
+      ? compiled.ml_recommendation?.predicted_solver ?? 'cpsat'
+      : req.solver;
   const catalogEntry =
     SOLVER_CATALOG.find((s) => s.id === chosenKey) ?? SOLVER_CATALOG[0];
 
